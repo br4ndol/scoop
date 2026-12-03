@@ -1,10 +1,10 @@
 {
-    "version": "2026.11.23-8717529",
+    "version": "2026.12.03-bfc60fc",
     "description": "The Official launcher for Hytale.",
     "homepage": "https://hytale.com/",
     "license": "Freeware",
-    "url": "https://launcher.hytale.com/builds/release/windows/amd64/hytale-launcher-2026.11.23-8717529.zip#/hytale-launcher.bin",
-    "hash": "a51b38800567a71b422ef6c891035326735d45aea6dae268775df5a5c5a0faf7",
+    "url": "https://launcher.hytale.com/builds/release/windows/amd64/hytale-launcher-2026.12.03-bfc60fc.zip#/hytale-launcher.bin",
+    "hash": "134da8f3f702bee26a1d126d8be2650c82bf8ac4f4dae9b7741cba5bdc237f01",
     "suggest": {
         "Microsoft Visual C++ Redistributables": "extras/vcredist2022"
     },
