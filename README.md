@@ -26,19 +26,6 @@ scoop bucket add br4ndol https://github.com/br4ndol/scoop
 ## 📦 Available applications
 
 <details>
-<summary><b>Azahar</b></summary>
-
-<br>
-
-```
-scoop install br4ndol/azahar
-```
-
-🔗 [Website](https://azahar-emu.org/)
-
-</details>
-
-<details>
 <summary><b>Attack Shark X3 Software</b></summary>
 
 <br>
@@ -61,6 +48,19 @@ scoop install br4ndol/autoruns
 ```
 
 🔗 [Website](https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns)
+
+</details>
+
+<details>
+<summary><b>Azahar</b></summary>
+
+<br>
+
+```
+scoop install br4ndol/azahar
+```
+
+🔗 [Website](https://azahar-emu.org/)
 
 </details>
 
