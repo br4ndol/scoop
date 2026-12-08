@@ -1,14 +1,14 @@
 {
-    "version": "0.22.7.1",
+    "version": "0.23.0.1",
     "description": "Privacy-first browser without distractions",
     "homepage": "https://helium.computer",
     "license": {
         "identifier": "GPL-3.0-or-later",
         "url": "https://github.com/imputnet/helium/blob/main/LICENSE"
     },
-    "url": "https://github.com/imputnet/helium-windows/releases/download/0.22.7.1/helium_0.22.7.1_x64-windows.zip",
-    "hash": "3e78fd83315fd12c8e65ff6860eaf0af6e6e470ad045de15e79037f19145b449",
-    "extract_dir": "helium_0.22.7.1_x64-windows",
+    "url": "https://github.com/imputnet/helium-windows/releases/download/0.23.0.1/helium_0.23.0.1_x64-windows.zip",
+    "hash": "54d5e274236f437f9db6565964f375b2933e038fc2b60fc92fa4173769e8321c",
+    "extract_dir": "helium_0.23.0.1_x64-windows",
     "bin": [
         [
             "chrome.exe",
