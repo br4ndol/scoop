@@ -1,13 +1,13 @@
 {
-    "version": "0.55.0",
+    "version": "0.55.1",
     "description": "A native music streaming client, built with Rust and GPUI",
     "homepage": "https://sonorahq.org/",
     "license": {
         "identifier": "GPL-3.0-or-later",
         "url": "https://github.com/sonorahq/sonora/blob/main/COPYING"
     },
-    "url": "https://github.com/sonorahq/sonora/releases/download/v0.55.0/sonora-v0.55.0-x86_64-pc-windows-msvc.exe",
-    "hash": "2def794eadf2a27f5d14976943e16191aeb68fb895bf7340b4f3e6082e2d73bb",
+    "url": "https://github.com/sonorahq/sonora/releases/download/v0.55.1/sonora-v0.55.1-x86_64-pc-windows-msvc.exe",
+    "hash": "bda5ee0f3293d994114b2b20ce79eed64499b2c2925fff43c37d410e774550e5",
     "pre_install": "Get-ChildItem \"$dir\" -Filter \"sonora-*.exe\" | Rename-Item -NewName \"sonora.exe\"",
     "post_install": [
         "$links = @{ \"$env:LOCALAPPDATA\\sonora\" = \"$persist_dir\\data\"; \"$env:APPDATA\\sonora\" = \"$persist_dir\\config\" }",
