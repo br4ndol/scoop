@@ -1,14 +1,14 @@
 {
-    "version": "0.18.0",
+    "version": "0.19.0",
     "description": "Spotify, native and fast",
     "homepage": "https://spotifast.rocks/",
     "license": {
         "identifier": "MIT",
         "url": "https://github.com/crmne/spotifast/blob/main/LICENSE"
     },
-    "url": "https://github.com/crmne/spotifast/releases/download/v0.18.0/spotifast-v0.18.0-x86_64-pc-windows-msvc.zip",
-    "hash": "d0481dd01cb77f89d3333fb94074ce6237ab5c8af3c1574af462fd3a9f24f4d2",
-    "extract_dir": "spotifast-v0.18.0-x86_64-pc-windows-msvc",
+    "url": "https://github.com/crmne/spotifast/releases/download/v0.19.0/spotifast-v0.19.0-x86_64-pc-windows-msvc.zip",
+    "hash": "1dacb4d29346edd44ce2650008677d7d333695e129d6e8e5374a071699a73693",
+    "extract_dir": "spotifast-v0.19.0-x86_64-pc-windows-msvc",
     "pre_install": [
         "# The portable marker enables the in-app self-updater; updates are handled by Scoop.",
         "Remove-Item -Path \"$dir\\spotifast-portable.txt\" -Force -ErrorAction Ignore",
