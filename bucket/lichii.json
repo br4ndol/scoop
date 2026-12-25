@@ -1,5 +1,5 @@
 {
-    "version": "753",
+    "version": "797",
     "description": "VERY experimental Nintendo Switch 2 emulator, forked from yuzu and Eden (PGO build).",
     "homepage": "https://github.com/zortos293/Lichii",
     "license": {
@@ -9,8 +9,8 @@
     "suggest": {
         "Microsoft Visual C++ Runtime 2022": "extras/vcredist2022"
     },
-    "url": "https://github.com/zortos293/Lichii/releases/download/build-753/lichii-windows-x86_64-pgo.zip",
-    "hash": "63b0fea63c9ba6e1437648a180e656f30d556401e037df2e0d80cef7965b8ff1",
+    "url": "https://github.com/zortos293/Lichii/releases/download/build-797/lichii-windows-x86_64-pgo.zip",
+    "hash": "1950ba25269129e179b0a8d9ee20009fbc9760d4ec18e13b6819456c77c15cbb",
     "pre_install": [
         "if (!(Test-Path \"$persist_dir\\user\")) {",
         "    New-Item \"$persist_dir\\user\" -ItemType Directory -Force | Out-Null",
