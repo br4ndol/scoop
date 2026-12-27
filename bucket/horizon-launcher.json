@@ -1,13 +1,13 @@
 {
-    "version": "0.2.139",
+    "version": "0.2.140",
     "description": "Launcher for Horizon, a Minecraft: Java Edition reimplementation written in Rust.",
     "homepage": "https://playhorizon.dev",
     "license": {
         "identifier": "MIT",
         "url": "https://github.com/horizon-rust/horizon/blob/main/LICENSE"
     },
-    "url": "https://github.com/horizon-rust/horizon/releases/download/launcher%400.2.139/horizon-launcher-windows-x64.zip",
-    "hash": "aaccd786b2a12bd4568ca8ddb3e586b064c4321dd90599f43aa8a0bd11efbde6",
+    "url": "https://github.com/horizon-rust/horizon/releases/download/launcher%400.2.140/horizon-launcher-windows-x64.zip",
+    "hash": "3919e60eb19e883cf91a81ac5ce5c91fa607717b68451bfde777178395db1b26",
     "env_set": {
         "HORIZON_LAUNCHER_HOME": "$persist_dir\\launcher",
         "HORIZON_HOME": "$persist_dir\\game",
