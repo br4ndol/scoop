@@ -1,13 +1,13 @@
 {
-    "version": "2.6.7",
+    "version": "2.7.0",
     "description": "The open source AI coding agent. V2",
     "homepage": "https://opencode.ai/",
     "license": {
         "identifier": "MIT",
         "url": "https://github.com/anomalyco/opencode/blob/dev/LICENSE"
     },
-    "url": "https://registry.npmjs.org/@opencode/cli-windows-x64/-/cli-windows-x64-2.6.7.tgz",
-    "hash": "sha512:19cc94ee3fb843c4965f7ba79beff5e5b864a767bcdb33020b3bdd1a61b9ccacdef0ea2a141e140ee12502d403c0b5443decd14ce775913b30e641b393242c16",
+    "url": "https://registry.npmjs.org/@opencode/cli-windows-x64/-/cli-windows-x64-2.7.0.tgz",
+    "hash": "sha512:1603c3767d952df6e18aa0e2be4fe73e7bebfdaf89abe9c8658b39e3d6f9d65575249f6db3889044e79e4902b70745fb6a4dff194d64caf114fdb4a7dd24f5b0",
     "extract_dir": "package\\bin",
     "pre_install": [
         "# Please keep the folder list the same in both pre_install and uninstaller scripts.",
