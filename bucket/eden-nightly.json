@@ -1,5 +1,5 @@
 {
-    "version": "1797714445.8aeb5cdd3d",
+    "version": "1798585052.276b9eff70",
     "description": "High-performance Open source emulator for the Nintendo Switch. (forked from yuzu — nightly build)",
     "homepage": "https://eden-emu.dev/",
     "license": {
@@ -13,8 +13,8 @@
     "suggest": {
         "Microsoft Visual C++ Runtime 2022": "extras/vcredist2022"
     },
-    "url": "https://nightly.eden-emu.dev/v1797714445.8aeb5cdd3d/Eden-Windows-8aeb5cdd3d-amd64-clang-pgo.zip",
-    "hash": "326e02c6d44e4558e5b3d7a310c27fe4ebe1b01dbfec14e1a0adbc7363723198",
+    "url": "https://nightly.eden-emu.dev/v1798585052.276b9eff70/Eden-Windows-276b9eff70-amd64-clang-pgo.zip",
+    "hash": "d8b187c2d989a0948a963ecf0eaef10ff762d2c3f241348a1d9ee37619633fb1",
     "pre_install": [
         "if (!(Test-Path \"$persist_dir\")) {",
         "    New-Item \"$persist_dir\" -ItemType Directory | Out-Null",
