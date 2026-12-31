@@ -1,0 +1,90 @@
+{
+    "version": "2.1.358",
+    "description": "An agentic coding tool by Anthropic that lives in your terminal and understands your codebase",
+    "homepage": "https://claude.com/product/claude-code",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://www.anthropic.com/legal/consumer-terms"
+    },
+    "notes": [
+        "Settings, credentials and session history are stored in '$persist_dir\\config' (CLAUDE_CONFIG_DIR)."
+    ],
+    "suggest": {
+        "git": "main/git"
+    },
+    "url": "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/2.1.358/win32-x64/claude.exe",
+    "hash": "3aa9da6362ba934b2fd096415918aab8281aa8c9d0fd03341477de9fbfaf5454",
+    "pre_install": [
+        "# Copy existing data to the persist directory (first install only).",
+        "$source = \"$env:USERPROFILE\\.claude\"",
+        "$target = \"$persist_dir\\config\"",
+        "if (!(Test-Path \"$target\") -and ((Test-Path \"$source\") -or (Test-Path \"$source.json\"))) {",
+        "    if (Get-Process -Name 'claude' -ErrorAction Ignore) {",
+        "        abort 'Close Claude Code and Claude Desktop before installing, so your existing data can be copied safely.'",
+        "    }",
+        "    Write-Host \"Copying '$source' to persist directory...\" -ForegroundColor Yellow",
+        "    # Use a staging folder so that an interrupted copy is never taken for a finished one.",
+        "    $staging = \"$persist_dir\\config.partial\"",
+        "    New-Item \"$staging\" -ItemType Directory -Force | Out-Null",
+        "    if (Test-Path \"$source\") {",
+        "        # /SJ and /SL copy junctions and symlinks as links instead of following them.",
+        "        robocopy \"$source\" \"$staging\" /E /SJ /SL /R:1 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null",
+        "        if ($LASTEXITCODE -ge 8) { abort \"Failed to copy '$source' (robocopy exit code $LASTEXITCODE). The original data was not modified.\" }",
+        "    }",
+        "    if (Test-Path \"$source.json\") { Copy-Item -Path \"$source.json\" -Destination \"$staging\\.claude.json\" -Force -ErrorAction Stop }",
+        "    # Plugin records store absolute paths.",
+        "    $from = [regex]::Escape(\"$source\\\".Replace('\\', '\\\\'))",
+        "    $to = \"$target\\\".Replace('\\', '\\\\').Replace('$', '$$')",
+        "    Get-ChildItem -Path \"$staging\\plugins\\*.json\" -File -ErrorAction Ignore | ForEach-Object {",
+        "        $text = [IO.File]::ReadAllText($_.FullName)",
+        "        [IO.File]::WriteAllText($_.FullName, ($text -ireplace $from, $to))",
+        "    }",
+        "    Rename-Item -Path \"$staging\" -NewName 'config' -ErrorAction Stop",
+        "}",
+        "",
+        "# MCP server logs have no environment variable, so they need a junction.",
+        "$link = \"$env:LOCALAPPDATA\\claude-cli-nodejs\"",
+        "$logs = \"$persist_dir\\mcp-logs\"",
+        "New-Item \"$logs\" -ItemType Directory -Force | Out-Null",
+        "$item = Get-Item -Path $link -Force -ErrorAction Ignore",
+        "if ($item -and ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {",
+        "    [IO.Directory]::Delete($link)",
+        "} elseif ($item) {",
+        "    $backup = \"claude-cli-nodejs.bak-$(Get-Date -Format 'yyyyMMddHHmmss')\"",
+        "    Write-Host \"Old MCP logs found, '$link' renamed to '$backup'.\" -ForegroundColor Yellow",
+        "    Rename-Item -Path $link -NewName $backup -ErrorAction Stop",
+        "}",
+        "New-Item -Path $link -ItemType Junction -Value $logs | Out-Null"
+    ],
+    "bin": "claude.exe",
+    "env_set": {
+        "CLAUDE_CONFIG_DIR": "$persist_dir\\config",
+        "CLAUDE_CODE_GIT_BASH_PATH": "$(appdir git)\\current\\bin\\bash.exe",
+        "DISABLE_UPDATES": "1",
+        "FORCE_AUTOUPDATE_PLUGINS": "1"
+    },
+    "persist": [
+        "config",
+        "mcp-logs"
+    ],
+    "uninstaller": {
+        "script": [
+            "if ($cmd -eq 'uninstall') {",
+            "    $link = \"$env:LOCALAPPDATA\\claude-cli-nodejs\"",
+            "    $item = Get-Item -Path $link -Force -ErrorAction Ignore",
+            "    if ($item -and ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) { [IO.Directory]::Delete($link) }",
+            "}"
+        ]
+    },
+    "checkver": {
+        "url": "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/latest",
+        "regex": "([\\d.]+)"
+    },
+    "autoupdate": {
+        "url": "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/$version/win32-x64/claude.exe",
+        "hash": {
+            "url": "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/$version/manifest.json",
+            "jsonpath": "$.platforms.win32-x64.checksum"
+        }
+    }
+}
