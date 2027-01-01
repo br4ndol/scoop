@@ -1,5 +1,5 @@
 {
-    "version": "1.4.18",
+    "version": "1.4.19",
     "description": "A simple, experimental Nintendo Switch emulator (canary build).",
     "homepage": "https://ryujinx.app/",
     "license": {
@@ -10,8 +10,8 @@
         "ATTENTION: Ryujinx requires Nintendo Switch firmware and a prod.keys file to function.",
         "Learn more at https://git.ryujinx.app/ryubing/ryujinx/wiki/FAQ-&-Troubleshooting"
     ],
-    "url": "https://git.ryujinx.app/ryubing/canary/releases/download/1.4.18/ryujinx-canary-1.4.18-win_x64.7z",
-    "hash": "2719f9f13ac2649f82a95c8f47caeffc0f388324387ca2d232036c3a7e505ab7",
+    "url": "https://git.ryujinx.app/ryubing/canary/releases/download/1.4.19/ryujinx-canary-1.4.19-win_x64.7z",
+    "hash": "9d353175047fa37f2cc9bdc937e4529324a67f2a77db20166d8b6e9565e7a2ac",
     "extract_dir": "publish",
     "pre_install": [
         "if (!(Test-Path \"$persist_dir\")) {",
